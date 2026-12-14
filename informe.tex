@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,graphicx,amsmath,hyperref}
+\definecolor{bosque}{HTML}{15483F}
+\definecolor{verde}{HTML}{167368}
+\definecolor{tinta}{HTML}{203638}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,citecolor=verde,pdftitle={Carta de Givoni. Fundamentos y aplicación}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.09}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{verde}GIVONI\quad / \quad ARQUITECTURA BIOCLIMÁTICA\hspace{55mm} ESTUDIO 01}
+\newcommand{\capitulo}[2]{\clearpage{\color{verde}\sffamily\bfseries #1\par}\vspace{2mm}{\color{bosque}\sffamily\bfseries\LARGE #2\par}\vspace{2mm}}
+\newcommand{\tema}[1]{\par\medskip{\sffamily\large\bfseries\color{verde}#1\par}\nopagebreak}
+\newcommand{\grado}{\,^{\circ}\mathrm{C}}
+\newcommand{\zona}[2]{\tema{#1\quad #2}}
+\begin{document}\color{tinta}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{verde}ARQUITECTURA BIOCLIMÁTICA \hfill INFORME TÉCNICO 01}
+\par\noindent{\color{verde}\rule{\linewidth}{1.2pt}}\vspace{7mm}
+
+{\fontsize{35}{39}\selectfont\color{bosque}\bfseries Carta de Givoni\par}
+{\Large\sffamily Fundamentos, límites y decisiones de diseño\par}
+\vspace{3mm}
+¿Cómo pasar de una observación meteorológica a una decisión sobre la envolvente? Este estudio reconstruye catorce categorías bioclimáticas, distingue sus supuestos de las propiedades físicas del aire y propone una lectura verificable para el anteproyecto.
+
+\includegraphics[width=\linewidth]{carta.png}
+
+{\small\textbf{Figura 1.} Reconstrucción propia a nivel del mar. Los seis puntos negros proceden del ejercicio de la sección 08. Las franjas indican estrategias coincidentes. El umbral vertical señala la protección solar. La numeración sigue al manual de Canarias \cite{can}.}
+
+\tema{Resultado principal}
+A $30\grado$ y 40\,\% de humedad relativa aparecen sombra, masa térmica, evaporación y ventilación. Para elegir entre ellas hay que conocer, respectivamente, la trayectoria del sol, la oscilación diaria, el potencial de evaporación y el movimiento del aire. La carta identifica qué información falta para decidir.
+
+\vfill
+{\small\sffamily Diciembre de 2026\hfill
+\href{https://edsonacrota.github.io/givoni/}{Aplicación interactiva}\quad / \quad
+\href{https://github.com/EdsonAcrota/givoni}{Código y pruebas}}
+
+\capitulo{01 / MARCO CONCEPTUAL}{Del clima al comportamiento del edificio}
+\tema{Qué pregunta responde la carta}
+La carta bioclimática para edificios, conocida como BBCC, relaciona las condiciones ambientales con la posibilidad de conseguir un ambiente interior aceptable. Permite comparar intervenciones cuando aún se pueden cambiar la orientación, la sección o los materiales. Su unidad de análisis es un estado del aire situado en un contexto de uso. Dos locales bajo el mismo clima exterior pueden ofrecer sensaciones opuestas si uno recibe radiación directa y el otro permanece protegido.
+
+Olgyay situó la relación entre persona y clima en el centro del diseño bioclimático. La literatura de síntesis sitúa el desarrollo de la carta de Givoni en 1969 \cite{onu}. En su revisión de 1992, Givoni remite a la segunda edición de \emph{Man, Climate and Architecture} de 1976 y a la ampliación con Milne de 1979. El autor destaca la importancia de estimar las condiciones interiores que resultan de la respuesta del edificio \cite{givoni}. Graficar el aire exterior es un primer diagnóstico de oportunidades.
+
+\tema{Por qué las fronteras cambian}
+En la figura 3 de Givoni \cite{givoni}, el caso de aire quieto para el contexto templado considera intervalos de 18 a 25\,°C en invierno y de 20 a 27\,°C en verano. Los extremos cálidos disminuyen al aumentar el contenido de vapor por encima de 10 g/kg. El autor examina límites superiores mayores para personas aclimatadas a condiciones cálidas. La figura 4 analiza aire en movimiento próximo a 2 m/s. Esas condiciones explican por qué copiar un polígono sin su leyenda puede cambiar el significado del resultado.
+
+El manual canario \cite{can} concreta catorce categorías para una carta a 28 grados de latitud norte. La guía valenciana \cite{ive} sitúa el bienestar básico entre 21 y 26\,°C y la protección solar por encima de 20\,°C. El manual canario eleva los cortes a 22--27\,°C y 21,5\,°C respectivamente. Incluso cambia la numeración de la humidificación. Se eligió Canarias por su coincidencia con el prototipo y por la descripción escrita de sus vértices. No se ha establecido que la primera edición de 1969 contuviera esa numeración.
+
+\tema{Alcance de la revisión}
+Se contrastaron el artículo primario, manuales técnicos, la descripción institucional del estándar de confort y casos con datos o decisiones identificables. La revisión es narrativa. Los criterios de selección fueron trazabilidad, diversidad de aplicaciones y posibilidad de reconstrucción. Los intervalos publicados, las convenciones geométricas y los resultados calculados se distinguen en las secciones siguientes. Faltan mediciones pareadas de ocupantes y edificios peruanos para estimar validez local.
+
+\capitulo{02 / CONFORT TÉRMICO}{Qué significa estar en confort}
+El balance corporal por unidad de superficie se puede escribir, con flujos salientes positivos, como
+\[
+ S=M-L-C-R-E-K-Q_{\mathrm{resp}} .
+\]
+$M$ es la tasa metabólica, $L$ el trabajo mecánico externo y $S$ el almacenamiento térmico. $C$, $R$, $E$ y $K$ representan convección, radiación, evaporación cutánea y conducción. El último término engloba la respiración. Todos se expresan en W/m$^2$. Una piel húmeda pierde menos calor por evaporación cuando disminuye el gradiente de presión de vapor. El sombreado limita el intercambio radiante y una corriente altera la convección y la evaporación. Por eso estrategias distintas pueden mejorar una situación sin cambiar la temperatura seca.
+
+\tema{Dos enfoques de ASHRAE 55}
+La edición de 2023 organiza la evaluación en un método estándar y otro adaptativo \cite{ash55}. En el primero, el voto medio estimado (PMV) relaciona el balance térmico con la sensación media de un grupo. La fracción estimada de insatisfechos (PPD) expresa la dispersión esperable alrededor de esa respuesta. Se requieren temperatura del aire, temperatura radiante media, velocidad del aire, humedad, metabolismo y aislamiento de ropa. Un par de valores meteorológicos deja cuatro entradas sin determinar e incluso puede corresponder al lado exterior de la envolvente.
+
+El enfoque adaptativo relaciona las expectativas térmicas con el clima exterior reciente y las oportunidades de ajuste del usuario. Antes de aplicarlo corresponde comprobar las condiciones de operación y elegibilidad del recinto. La capacidad efectiva de abrir ventanas, cambiar ropa o accionar ventiladores importa. Para ilustrar el papel de la radiación, una aproximación de la temperatura operativa es
+\[
+ T_o=\frac{h_cT_a+h_rT_r}{h_c+h_r},
+\]
+donde $h_c$ y $h_r$ son los coeficientes de intercambio convectivo y radiante. Con coeficientes iguales, $T_a=24\grado$ y $T_r=32\grado$ producen $T_o=28\grado$. La carta seguiría ubicando el punto de aire en 24\,°C.
+
+\tema{Criterio de interpretación}
+El programa clasifica con el manual canario. El término confort significa pertenencia a su región gráfica para actividad baja, ropa ligera y sombra. El cálculo psicrométrico procede de Fundamentals \cite{ash}. La aplicación no calcula PMV, PPD ni conformidad normativa. Para una evaluación formal habría que documentar el método aplicable, las mediciones interiores, los horarios y el malestar local. La guía peruana se utiliza como ejemplo sectorial \cite{minedu}.
+
+\capitulo{03 / FUNDAMENTOS MATEMÁTICOS}{Cómo se construye el plano psicrométrico}
+En el eje horizontal se representa la temperatura seca $T$ en °C. La ordenada $W$ es la masa de vapor por kilogramo de aire seco, expresada en g/kg. Se distingue de la humedad absoluta volumétrica en g/m$^3$ y de la humedad específica referida a la masa de aire húmedo. Sea $H$ la humedad relativa en porcentaje y $z$ la altitud en metros. Para la atmósfera estándar se aproxima la presión en kPa mediante \cite{ash}
+\[
+ P(z)=101.325(1-2.25577\,10^{-5}z)^{5.2559}.
+\]
+La presión real puede diferir de esta estimación. Si se dispone de una estación, debe compararse con la presión local, no con una medición reducida al nivel del mar.
+
+\tema{Saturación y cambio de fase}
+Sea $k=T+273.15$ la temperatura absoluta en K. Para reproducir el cálculo, el logaritmo natural de la presión de saturación expresada en Pa se evalúa mediante la forma polinómica de Fundamentals \cite{ash}:
+\[
+ F(k)=a/k+b+ck+dk^2+ek^3+fk^4+g\ln k,\qquad p_s=e^{F(k)}/1000 .
+\]
+\begin{center}\small
+\begin{tabular}{crr}
+\hline
+ & Hielo ($T\leq0.01\grado$) & Agua ($T>0.01\grado$)\\\hline
+$a$ & $-5674.5359$ & $-5800.2206$\\
+$b$ & $6.3925247$ & $1.3914993$\\
+$c$ & $-0.009677843$ & $-0.048640239$\\
+$d$ & $6.2215701\,10^{-7}$ & $4.1764768\,10^{-5}$\\
+$e$ & $2.0747825\,10^{-9}$ & $-1.4452093\,10^{-8}$\\
+$f$ & $-9.484024\,10^{-13}$ & $0$\\
+$g$ & $4.1635019$ & $6.5459673$\\\hline
+\end{tabular}
+\end{center}
+El resultado $p_s$ está en kPa. La convención sobre hielo importa cuando un sensor informa humedad respecto del agua líquida bajo cero. La presión parcial $p_v$ y la relación entre masas de los dos gases ideales permiten pasar de una representación a otra:
+\[
+ p_v=\frac{H}{100}p_s,\quad W=621.945\frac{p_v}{P-p_v},\quad
+ H=\frac{100PW}{(621.945+W)p_s}.
+\]
+Se exige $0\le H\le100$ y $p_v<P$. La curva de saturación es $W(T,100)$. El dominio implementado abarca de $-5$ a $50\grado$ y de 0 a 5000 m. A $24\grado$ y 50\,\%, $W$ pasa de 9,30 a 14,25 g/kg al subir de 0 a 3400 m. El contenido de vapor por masa de aire seco cambia aunque se conserve el porcentaje de humedad.
+
+\capitulo{04 / RECONSTRUCCIÓN}{De los vértices a las reglas de cálculo}
+Los pares $(T,H)$ siguientes usan punto decimal y humedad en porcentaje. Para cada extremo $(a,h_a)$ se calcula $A=W(a,h_a)$ a la presión local. El segmento hasta $(b,h_b)$, con $B=W(b,h_b)$, se interpola en el plano de la carta:
+\[
+ L_{ab}(T)=A+(B-A)\frac{T-a}{b-a},\quad a\le T\le b.
+\]
+Para $a=b$ se traza una vertical. Los tramos de humedad relativa fija se evalúan con $W(T,H)$ a cada temperatura. Un segmento inclinado entre dos estados no equivale a interpolar porcentajes de humedad. Las reglas proceden de \cite[cap. 14]{can}. A continuación se explicitan los cierres usados por el software.
+
+\tema{Confort y calefacción}
+La zona 1 exige $22\le T\le27$ y $H\ge20$. El techo es 70\,\% hasta 25.5\,°C y después une $(25.5,70)$ y $(27,50)$. El contorno permisible exige $21.5\le T\le28$ y $H\ge20$. Su techo es 75\,\% hasta 26\,°C y luego une $(26,75)$ y $(28,50)$. La zona 2 excluye la 1. Ambas se excluyen de 9 a 13.
+
+En orden ascendente, las zonas 7, 5, 4 y 3 se separan en 2.5, 8.5, 15 y 21.5\,°C. En cada umbral se toma la región más cálida. La zona 6 se activa si $(T<23\ \land\ H<20)$ o si $(5\le T\le13\ \land\ H<35)$. La 8 puede coexistir con las demás desde $T=21.5$.
+
+\tema{Poligonales de enfriamiento}
+Cada fila se evalúa solo entre sus extremos. $F$ es el suelo común de masa y extensión nocturna. $M$, $N$, $E$ y $V$ son los techos respectivos.
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+$F$ & $(21.5,20)\to(35,8)\to(44,5)$\\
+$M$ & $(25.5,75)\to(31.5,50)\to(35,30)$\\
+$N$ & $(31.5,50)\to(40,32)\to(44,20)$\\
+$E$ & $(25.5,75)\to(35.5,29)\to(38.5,20)\to(40.5,10)$\\
+$V$ & $(29,75)\to(31.5,50)$\\\hline
+\end{tabular}
+\end{center}
+Para $T\ge21.5$, fuera de ambos contornos de confort, 9 requiere $F\le W\le M$. En 10 se exige $H<20$ por debajo de 25.5\,°C y $W\le E$ a partir de ese valor dentro de la poligonal. En 11 el intervalo va de $M$ hasta $N$ entre 31.5 y 35\,°C y de $F$ hasta $N$ entre 35 y 44\,°C, con prioridad de 9 en el borde común. En 12 se pide $20\le H\le75$ hasta 29\,°C y se añade $W\le V$ desde ahí hasta 31.5\,°C.
+
+\capitulo{05 / DECISIONES DE DISEÑO}{Conservar, captar y controlar el calor}
+Los siguientes criterios traducen las categorías del manual \cite{can} en preguntas de proyecto. Cada decisión se debe contrastar con una alternativa de referencia manteniendo ocupación y clima iguales.
+
+\zona{01}{Confort}
+Preservar el equilibrio existente. Una fachada oeste acristalada puede elevar la temperatura radiante aunque el aire esté dentro del contorno. Estimar horas de sol directo en puestos ocupados y medir temperatura operativa en el centro y cerca del vidrio.
+
+\zona{02}{Confort permisible}
+La tolerancia depende del margen de ajuste personal. Proporcionar ventanas operables y control de corrientes. En aulas con uniforme o personas con movilidad reducida conviene verificar si el ajuste supuesto es posible. Registrar sensaciones de los usuarios por horario.
+
+\zona{03}{Ganancias internas}
+Entre 15 y 21,5\,°C, conservar el calor de ocupantes, equipos e iluminación puede reducir aportes externos. Estimar la potencia por hora y comparar con pérdidas por transmisión y renovación. Un aula llena y la misma aula al inicio del día tienen cargas muy diferentes. Mantener la ventilación higiénica.
+
+\zona{04}{Captación solar pasiva}
+Entre 8,5 y 15\,°C, estudiar apertura, aislamiento nocturno y masa receptora. Una aproximación de ganancia es $Q_s=A_g\,g\,I$, con área vidriada, factor solar e irradiancia en el plano del vidrio. Verificar obstrucciones y el balance de 24 horas. En latitudes tropicales la fachada soleada puede cambiar con la estación.
+
+\zona{05}{Captación solar activa}
+Entre 2,5 y 8,5\,°C, estimar el recurso útil de colectores, el almacenamiento y la energía auxiliar. Comparar el perfil de producción con la demanda matutina y nocturna. Un máximo solar al mediodía aporta poco al amanecer si el depósito pierde la energía acumulada.
+
+\zona{06}{Humidificación}
+Calentar aire sin incorporar vapor reduce su humedad relativa. Medir la condición interior después del calentamiento y controlar primero las infiltraciones excesivas. Si se añade agua, verificar higiene, mantenimiento y riesgo de condensación en encuentros fríos.
+
+\zona{07}{Calefacción convencional}
+Bajo 2,5\,°C, estimar la potencia residual tras reducir puentes térmicos, pérdidas de cubierta e infiltración. La carga de transmisión de cada elemento se aproxima por $UA\Delta T$. Para dimensionar el sistema se necesitan además ventilación, arranque y condiciones de diseño.
+
+\capitulo{06 / DECISIONES DE DISEÑO}{Evitar ganancias y disipar calor}
+\zona{08}{Protección solar}
+El umbral de 21,5\,°C se conserva incluso en registros nocturnos como indicador térmico. Para estimar horas útiles de sombra se debe cruzar con radiación y posición solar. Evaluar aleros, lamas o vegetación por fachada y comprobar la iluminación natural.
+
+\zona{09}{Masa térmica}
+La masa expuesta absorbe calor durante el pico y lo devuelve después. Su capacidad sensible ideal es $Q=mc_p\Delta T$. La fracción accesible depende de la difusión y del tiempo. Comparar amplitud y hora del máximo interior. Si la noche permanece caliente, acumular calor puede empeorar el descanso.
+
+\zona{10}{Enfriamiento evaporativo}
+La evaporación directa reduce temperatura seca y eleva humedad. Como primera aproximación, $T_s=T-\eta(T-T_{bh})$, con eficiencia $\eta$ y temperatura de bulbo húmedo $T_{bh}$. Una pequeña depresión de bulbo húmedo limita el efecto. Comprobar agua, salinidad y salida del aire. Givoni \cite[fig. 7]{givoni} discute límites estivales de bulbo húmedo y seco que dependen de aclimatación.
+
+\zona{11}{Masa y renovación nocturna}
+Buscar noches en las que el aire exterior pueda enfriar superficies interiores. Dimensionar un trayecto entre admisión y descarga. Comparar temperaturas de la masa al amanecer con y sin purga. Verificar ruido, seguridad, calidad del aire y control ante lluvia.
+
+\zona{12}{Ventilación natural o mecánica}
+Distribuir entradas y salidas según presiones de fachada y profundidad del ambiente. Un ventilador puede mejorar la sensación sin bajar la temperatura seca. La velocidad en la zona ocupada y la renovación de aire son magnitudes diferentes. Medir ambas antes de atribuir el efecto.
+
+\zona{13}{Acondicionamiento mecánico}
+El software toma como residual $T>28$ fuera de 9--12 y añade $T\ge24$ con $H\ge80$. Estimar las cargas sensible y latente del edificio sombreado y ventilado antes de elegir equipos. La pertenencia a esta zona por sí sola no demuestra que haya que instalarlos.
+
+\zona{14}{Deshumidificación}
+Se activa con $T\ge20$ y $H\ge80$. Localizar fuentes de vapor, revisar infiltración y comparar punto de rocío con temperatura superficial. Enfriar sin retirar suficiente humedad puede dejar una habitación fría y húmeda. Verificar drenaje y carga latente.
+
+\capitulo{07 / EVIDENCIA APLICADA}{Qué hicieron otros investigadores}
+\tema{Cusco · guía de infraestructura educativa}
+El MINEDU \cite[pp. 25--26]{minedu} calcula una temperatura neutra a partir de la media mensual $T_m$ y la presenta junto a la carta de Cusco. En junio utiliza $T_m=9.2\grado$. Con la expresión de la guía se obtiene
+\[
+ T_n=18.9+0.255(9.2)=21.246\grado,\qquad T_n\pm3.5\approx[17.7,24.7]\grado .
+\]
+El intervalo contextualiza una meta interior. Introducir 9,2\,°C como si fuese la meta confundiría clima y respuesta. La ecuación corresponde al ejemplo del MINEDU. La aplicación mantiene el contorno canario para permitir una comparación transparente.
+
+\tema{Valencia · trabajo de fin de grado}
+Bastero Martínez \cite[p. 81]{uva} utiliza Climate Consultant para comparar climas y relacionarlos con viviendas. Para Valencia informa 13,4\,\% del año en confort sin intervención y 16,4\,\% para ventilación natural. Esos porcentajes dependen de la biblioteca de estrategias del programa. Una réplica exige identificar archivo meteorológico, horarios, parámetros de confort y reglas de combinación. Una coincidencia de nombres entre dos programas no basta.
+
+\tema{Jaén · investigación de espacio público}
+Cabrera Carrasco \cite{jaen} estudia la Plaza de Armas mediante variables de temperatura, humedad, viento y radiación. El resumen destaca el papel de áreas verdes. Se consultó la ficha académica, que describe el enfoque de Givoni sin acreditar que se calcularan estas catorce zonas. El contraste es útil porque en el exterior la sombra modifica de inmediato la carga radiante, aun si el punto psicrométrico apenas cambia.
+
+\tema{Dos artículos y dos escalas de evidencia}
+Koke y colaboradores \cite[figs. 6, 9 y 12]{koke} sitúan registros horarios sobre la carta para comparar edificios modulares. En Berlín y Estocolmo priorizan calefacción pasiva. En Adís Abeba clasifican el 16,6\,\% de 8760 horas en confort y aproximadamente el 15,9\,\% con necesidad de apoyo activo. Es una lectura del año meteorológico bajo sus hipótesis. Falta conocer la respuesta real de cada módulo.
+
+En Madre de Dios, Vilchez Cairo y colaboradores \cite[fig. 16]{madre} llevan el diagnóstico cálido y húmedo a aleros, celosías, vegetación y ventilación cruzada. La aportación reproducible consiste en vincular el clima con elementos de la sección y la fachada. Para aislar el aporte de cada uno se necesitaría comparar variantes manteniendo fijos los demás elementos.
+
+\capitulo{08 / EJERCICIO REPRODUCIBLE}{Cómo interpretar una serie}
+Abrir la opción \emph{Probar 6 registros} con altitud cero. El archivo \texttt{ejemplo.csv} contiene observaciones sintéticas. La tabla reproduce la salida de la aplicación a 101,325 kPa. La cifra de la última columna identifica cada categoría activa.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{rrrrl}
+\hline
+Caso & $T$ (°C) & $H$ (\%) & $W$ (g/kg) & Zonas\\\hline
+A &10 &30 & 2,27 & 4 y 6\\
+B &18 &60 & 7,70 & 3\\
+C &24 &50 & 9,30 & 1 y 8\\
+D &25 &85 &16,99 & 8, 13 y 14\\
+E &30 &40 &10,60 & 8, 9, 10 y 12\\
+F &43 &15 & 8,07 & 8 y 11\\\hline
+\end{tabular}
+\end{center}
+En A el diagnóstico combina captación y control de humedad. En C la persona podría estar en confort a la sombra. En D coinciden control latente y posible acondicionamiento. En F se debe recuperar la secuencia nocturna antes de recomendar descarga térmica. El CSV conserva estados, no el orden de operación del edificio.
+
+\tema{Frecuencias sin doble conteo}
+Para la zona $j$, definir $I_{ij}=1$ si el estado $i$ pertenece a ella y cero en otro caso. Para periodos desiguales, con duración observada $\Delta t_i$, la frecuencia ponderada sería
+\[
+ f_j=100\frac{\sum_i I_{ij}\Delta t_i}{\sum_i\Delta t_i}.
+\]
+La interfaz utiliza pesos iguales. Cuatro de seis registros activan sombra (66,7\,\%). El total de pertenencias es 14, de modo que la suma de porcentajes es 233,3\,\%. Para evaluar la cobertura de 9 o 12 se cuenta la unión una sola vez. Ambas coinciden en E y cubren en conjunto un registro de seis. Convertir la frecuencia en horas exige observaciones equiespaciadas y documentar faltantes.
+
+\tema{Protocolo de campo}
+Seleccionar estación representativa, registrar altura, periodo y zona horaria. Revisar unidades, duplicados y faltantes antes de exportar los pares simultáneos. Conservar las marcas de tiempo en la fuente. Filtrar por ocupación y por día o noche antes de importar cada subconjunto. Usar extremos mensuales como envolventes descriptivas si se carece de registros horarios. Combinar una mínima y una humedad máxima de horas diferentes puede inventar un estado que nunca ocurrió.
+
+\capitulo{09 / VALIDEZ Y REPRODUCIBILIDAD}{Qué se comprobó y qué queda abierto}
+\tema{Decisiones de reconstrucción}
+La propuesta conserva las interacciones del prototipo \href{https://github.com/EdsonAcrota/webapp/blob/main/givoni.html}{webapp/givoni.html} y sustituye los polígonos fijos por reglas a la presión estimada. Las páginas impresas del manual \cite{can} permiten revisar las zonas 1--2 (354), 3--5 (356, 357, 365), 6--8 (368, 370, 373), 9--12 (379, 382, 385, 389) y 13--14 (392, 394).
+
+El apartado 10 identifica como vértice de confort $(25.5,75)$, distinto de $(25.5,70)$ en 1 y $(26,75)$ en 2. Se conserva el extremo que indica cada apartado. El cierre seco de 10 por debajo de 25,5\,°C, el recorte de 12 contra el perímetro permisible y el inicio residual de 13 por encima de 28\,°C son decisiones de implementación. Por ejemplo, a 27\,°C con 78\,\% puede aparecer solo la señal transversal 8. Eso expresa una laguna de clasificación y no demuestra bienestar.
+
+\tema{Pruebas reproducibles}
+El archivo \texttt{modelo.js} evalúa las condiciones sin depender de la resolución de pantalla. La imagen muestrea esas funciones, por lo que los bordes tienen la precisión visual de la cuadrícula. El archivo \texttt{test.js} contrasta la presión de saturación a 25 y $-5\grado$, la razón de humedad a 25\,°C y 50\,\%, y la presión estándar a 3400 m. Comprueba la inversión $H\to W\to H$ y la presencia de categorías en 22\,624 combinaciones enteras para cuatro altitudes. Otros ensayos cubren puntos frontera, solapes y entradas inválidas. Ejecutar \texttt{node test.js} desde la raíz.
+
+\tema{Cómo validar la transferencia al Perú}
+En una escuela de costa, otra de sierra y otra de selva, comparar aulas con orientación, ocupación y materiales conocidos. Registrar a intervalos comunes temperatura, humedad, velocidad del aire y temperatura de globo. Vincular encuestas de sensación y preferencia con el uso de ventanas, vestimenta y actividad. Reservar edificios completos para evaluar los límites fuera de la muestra de ajuste. Informar falsos positivos de confort y resultados por estación y tipo de aula.
+
+\textbf{Conclusión.} Una carta reproducible permite justificar qué opción merece estudio. La presión corrige la geometría psicrométrica en altura. La pertinencia de los límites de confort y la eficacia de una intervención siguen siendo preguntas empíricas distintas.
+
+\clearpage
+\renewcommand{\refname}{Referencias y fuentes de consulta}
+\small
+\begin{thebibliography}{99}
+\bibitem{givoni} Givoni, B. (1992). \emph{Comfort, climate analysis and building design guidelines}. Energy and Buildings, 18, 11--23. \href{https://doi.org/10.1016/0378-7788(92)90047-K}{DOI 10.1016/0378-7788(92)90047-K}. \href{https://www.aivc.org/sites/default/files/airbase_6454.pdf}{Texto completo}. Las ediciones históricas y el capítulo de Milne y Givoni se citan a través de esta revisión.
+\bibitem{onu} ONU-Hábitat. \emph{Sustainable Building Design for Tropical Climates}. Sección 3.2, Bioclimatic Charts. \href{https://re.public.polimi.it/retrieve/e0c31c08-33d0-4599-e053-1705fe0aef77/Handbook\%20Sustainable\%20Building\%20Design\%20for\%20Tropical\%20Climates.pdf}{Manual técnico}.
+\bibitem{ash} ASHRAE (2025). \emph{ASHRAE Handbook --- Fundamentals}, SI, capítulo 1. \href{https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx}{Psychrometrics}. Atmósfera estándar, propiedades de saturación y aproximación de gas ideal.
+\bibitem{ash55} ANSI/ASHRAE (2023). \emph{Standard 55. Thermal Environmental Conditions for Human Occupancy}. \href{https://www.ashrae.org/technical-resources/bookstore/standard-55-thermal-environmental-conditions-for-human-occupancy}{Descripción oficial y alcance de los métodos}. Consulta de la descripción pública.
+\bibitem{can} De Luxán García de Diego, M., Reymundo Izard, A., Hernández Tejera, J. y Bango Yanes, M. C. \emph{Estrategias de diseño}. En \emph{Sostenibilidad energética de la edificación en Canarias. Manual de diseño}, capítulo 14, pp. 353--394. Figuras 14.1 a 14.47 y texto del apartado 14. Ejemplar de trabajo aportado al proyecto.
+\bibitem{ive} Instituto Valenciano de la Edificación. \emph{Guía de estrategias de diseño pasivo para la edificación}. \href{https://descargas.five.es/archivos/BibliotecaIVE/GS_EDP.pdf}{Apartado 2.2.2, pp. 45--49}.
+\bibitem{minedu} Ministerio de Educación del Perú. \emph{Guía de estrategias de diseño bioclimático para el confort térmico}. \href{https://minedu.gob.pe/p/pdf/guia-de-disenio-bioclimatico.pdf}{Apartados 14 y 15, tabla 7 y figura 14}.
+\bibitem{uva} Bastero Martínez, B. (2025). \emph{Arquitectura bioclimática en España. Teoría, análisis y aplicación práctica}. Trabajo de fin de grado, Universidad de Valladolid. \href{https://uvadoc.uva.es/handle/10324/77074}{Repositorio institucional}.
+\bibitem{jaen} Cabrera Carrasco, S. M. (2024). \emph{Criterios de confort térmico en el espacio público. Caso de la Plaza de Armas de Jaén, Cajamarca}. Universidad Peruana Unión. \href{https://alicia.concytec.gob.pe/vufind/Record/UEPU_2cc6ed4c56d030863014f3842e6c1688}{Registro y resumen en ALICIA}.
+\bibitem{koke} Koke, J. et al. (2021). \emph{Strategies of Design Concepts and Energy Systems for Nearly Zero-Energy Container Buildings (NZECBs) in Different Climates}. Buildings, 11, 364. \href{https://doi.org/10.3390/buildings11080364}{DOI 10.3390/buildings11080364}.
+\bibitem{madre} Vilchez Cairo, J. et al. (2026). \emph{Low-Carbon and Bioclimatic Design for a Sustainable Interpretation and Research Center for Ecosystem Conservation in Madre de Dios, Peru}. Clean Technologies, 8, 37. \href{https://doi.org/10.3390/cleantechnol8020037}{DOI 10.3390/cleantechnol8020037}.
+\end{thebibliography}
+\end{document}
