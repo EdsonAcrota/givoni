@@ -6,9 +6,13 @@ let focusId=0,series=null,air,points,topW
 const cv=$('chart'), c=cv.getContext('2d')
 c.scale(2,2)
 const X=t=>48+(t+5)*14.6,Y=w=>478-440*w/topW
+let cacheKey,background
 function draw(){
   const {P,W,HR,classify}=air
   topW=Math.ceil(Math.max(30*101.325/P,...points.map(([t,h])=>W(t,h)+1))/5)*5
+  const key=[P,topW,focusId].join('/')
+  if(cacheKey===key)c.drawImage(background,0,0,900,540)
+  else {
   c.fillStyle='white';c.fillRect(0,0,900,540)
   // Sample the same classification as the numerical panel, one pixel per cell.
   for(let i=0;i<803;i++){
@@ -23,7 +27,7 @@ function draw(){
   function line(x,y,u,v,color){
     c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
   }
-  c.font='14px system-ui';c.textAlign='center';c.fillStyle='#324f47'
+  c.font='500 15px Segoe UI';c.textAlign='center';c.fillStyle='#465979'
   for(let t=-5;t<=50;t+=5){
     line(X(t),478,X(t),Y(Math.min(topW,W(t,100))),'#163b3625')
     c.fillText(t,X(t),500)
@@ -44,9 +48,9 @@ function draw(){
     c.setLineDash([5,4]);line(X(21.5),478,X(21.5),50,colors[8]);c.setLineDash([])
     c.fillStyle='#815600';c.fillText('8 · Sombra →',X(21.5)+53,64)
   }
-  c.fillStyle='#183930';c.fillText('Temperatura seca (°C)',450,530)
+  c.fillStyle='#334765';c.fillText('Temperatura seca (°C)',450,530)
   c.textAlign='right';c.fillText('Razón de humedad (g/kg)',851,16)
-  c.textAlign='left';c.fillText('GIVONI    /    CANARIAS     •     '+P.toFixed(2)+' kPa     •     Curvas de HR',48,16)
+  c.textAlign='left';c.fillText('Humedad relativa (%)    ·    '+P.toFixed(2)+' kPa',48,16)
   c.textAlign='center'
   const pins=[[24,45],[27.4,42],[18,52],[11,60],[5,60],[10,18],[-1,60],null,[33,31],[37,11],[41,21],[29,65],[40,53],[26,90]]
   pins.forEach((pair,i)=>{
@@ -56,6 +60,23 @@ function draw(){
     c.fillStyle=colors[i+1];c.beginPath();c.arc(X(t),Y(w),10,0,7);c.fill()
     c.fillStyle='white';c.fillText(i+1,X(t),Y(w)+5)
   })
+  background=document.createElement('canvas')
+  background.width=cv.width; background.height=cv.height
+  background.getContext('2d').drawImage(cv,0,0)
+  cacheKey=key
+  }
+  if(!series){
+    const [t,h]=points[0], x=X(t),y=Y(W(t,h))
+    c.save()
+    c.strokeStyle='#183272';c.lineWidth=1.3;c.setLineDash([4,4])
+    c.beginPath();c.moveTo(x,478);c.lineTo(x,y);c.lineTo(851,y);c.stroke()
+    c.setLineDash([])
+    c.font='600 16px Segoe UI';c.textAlign='center'
+    const box=Math.max(48,Math.min(690,x-80)),base=y<90?y+14:y-49
+    c.fillStyle='#172951';c.beginPath();c.roundRect(box,base,160,33,8);c.fill()
+    c.fillStyle='white';c.fillText(+t.toFixed(1)+' °C   ·   '+ +h.toFixed(1)+' % HR',box+80,base+22)
+    c.restore()
+  }
   for(const [t,h] of points){
     c.beginPath();c.arc(X(t),Y(W(t,h)),points.length===1?7:3,0,7)
     c.fillStyle='#102b28';c.fill();c.strokeStyle='white';c.lineWidth=points.length===1?2:.6;c.stroke()
@@ -63,6 +84,12 @@ function draw(){
   c.lineWidth=1
 }
 function update(){
+  sliders.forEach(([field,range])=>{
+    range.value=field.value
+    range.disabled=field.disabled
+    range.style.setProperty('--pct',100*(+range.value-range.min)/(range.max-range.min)+'%')
+  })
+  $('clear').hidden=!series
   if(!$('form').checkValidity()){
     $('status').textContent='Último cálculo válido. Revisa T (−5 a 50), HR (0 a 100) y altitud (0 a 5000).'
     return
@@ -71,30 +98,44 @@ function update(){
   points=series||[[+$('temp').value,+$('rh').value]]
   const [t,h]=points[0],n=points.length
   $('press').textContent=air.P.toFixed(2)+' kPa'
-  $('props').textContent=series?n+' registros · Porcentajes con solapes':air.W(t,h).toFixed(2)+' g/kg de aire seco · '+(ps(t)*h/100).toFixed(3)+' kPa de vapor'
+  $('props').innerHTML=series?n+' registros · Porcentajes con solapes':'<div class="metric">Razón de humedad<b>'+air.W(t,h).toFixed(2)+' g/kg</b></div><div class="metric">Presión de vapor<b>'+(ps(t)*h/100).toFixed(3)+' kPa</b></div>'
   const counts=labels.map(()=>0)
   for(const [x,y] of points)for(const id of air.classify(x,y))counts[id]++
   $('title').textContent=series?'Frecuencia por estrategia':'Estrategias del punto'
-  $('results').innerHTML=counts.map((v,i)=>v?'<details '+(series?'':'open')+'><summary>'+dot(i)+i+' · '+labels[i]+(series?' — '+v+' ('+(v*100/n).toFixed(1)+' %)':'')+'</summary><p>'+tips[i]+'</p></details>':'').join('')
-  $('status').textContent=focusId?'Zona '+focusId+' · '+labels[focusId]:'Franjas = solapes · Selecciona un punto o una zona'
+  $('count').textContent=counts.filter(Boolean).length
+  $('results').innerHTML=counts.map((v,i)=>v?'<details '+(series?'':'open')+'><summary>'+dot(i)+labels[i]+(series?' — '+v+' ('+(v*100/n).toFixed(1)+' %)':'')+'</summary><p>'+tips[i]+'</p></details>':'').join('')
+  $('status').textContent=focusId?'Zona '+focusId+' · '+labels[focusId]+' · '+tips[focusId]:series?'Las franjas indican zonas superpuestas.':'Selecciona un punto en la carta. Las franjas indican zonas superpuestas.'
   $('legend').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',focusId===i+1))
   draw()
 }
-function dot(i){return '<i style="background:'+colors[i]+'"></i>'}
+function dot(i){return '<i style="--tone:'+colors[i]+'">'+String(i).padStart(2,'0')+'</i>'}
 labels.forEach((s,i)=>{
   if(!i)return
   const b=document.createElement('button')
-  b.innerHTML=dot(i)+i+' · '+s
-  b.onclick=()=>{focusId=focusId===i?0:i;update();if(focusId)$('status').textContent+=' · '+tips[i]}
+  b.innerHTML=dot(i)+s
+  b.onclick=()=>{focusId=focusId===i?0:i;update()}
   $('legend').append(b)
 })
 function loadSeries(data){
+  $('csv').close()
   series=data
   $('temp').disabled=$('rh').disabled=!!data
   $('msg').textContent=''
   focusId=0;update()
 }
-$('form').oninput=update
+const sliders=['temp','rh','alt'].map(id=>{
+  const field=$(id),range=document.createElement('input')
+  range.type='range';range.min=field.min;range.max=field.max;range.step=id==='alt'?1:0.1
+  range.setAttribute('aria-label',field.closest('label').firstChild.textContent)
+  field.closest('label').after(range)
+  range.oninput=()=>field.value=range.value
+  return [field,range]
+})
+let frame
+$('form').oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)}
+$('import').onclick=()=>$('csv').showModal()
+$('close').onclick=()=>$('csv').close()
+$('restore').onclick=()=>{$('form').reset();loadSeries(null)}
 $('form').onsubmit=e=>e.preventDefault()
 $('example').onclick=()=>loadSeries([[10,30],[18,60],[24,50],[25,85],[30,40],[43,15]])
 $('clear').onclick=()=>loadSeries(null)
@@ -113,6 +154,13 @@ cv.onclick=e=>{
 }
 function download(name,url){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
 $('save').onclick=()=>download('givoni.png',cv.toDataURL())
+$('zoom').onclick=()=>{
+  const plot=cv.parentElement
+  const enlarged=plot.classList.toggle('zoomed')
+  $('zoom').setAttribute('aria-pressed',enlarged)
+  $('zoom').textContent=enlarged?'Ajustar':'Ampliar'
+  plot.scrollLeft=enlarged?X(points[0][0])*cv.clientWidth/900-plot.clientWidth/2:0
+}
 $('export').onclick=()=>{
   if(!$('form').reportValidity())return
   const csv=['T_C,HR_pct,Alt_m,P_kPa,W_gkg,Zonas',...points.map(([t,h])=>[t,h,+$('alt').value,air.P.toFixed(4),air.W(t,h).toFixed(4),air.classify(t,h).join('|')].join(','))].join('\n')

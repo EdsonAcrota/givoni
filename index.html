@@ -1,35 +1,41 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Givoni · Carta bioclimática</title>
-<link rel="stylesheet" href="style.css">
-<header><strong>◒　GIVONI</strong><nav><a href="informe.pdf">Marco teórico ↗</a><a href="https://github.com/EdsonAcrota/givoni">GitHub ↗</a></nav></header>
-<main>
-<small>ARQUITECTURA BIOCLIMÁTICA　 /　 01</small>
-<h1>Carta de Givoni</h1>
-<p>Explora el clima y las estrategias de diseño con la adaptación de Canarias.</p>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Givoni · Carta bioclimática</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none"><rect width="36" height="36" rx="10" fill="#3458eb"/><path d="M6 26Q21 25 28 7M11 28Q23 26 30 14M17 29Q25 27 30 21" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>Givoni<span>Arquitectura bioclimática</span></div>
+<nav><a href="informe.pdf"><svg><use href="#book"/></svg>Marco teórico</a><a href="https://github.com/EdsonAcrota/givoni">GitHub ↗</a></nav>
+</div></header>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+</svg>
+<main class="wrap">
+<div class="row heading"><div><h1>Carta de Givoni</h1><p>Adaptación de Canarias · 14 zonas bioclimáticas</p></div>
+<div class="actions"><button id="export"><svg><use href="#down"/></svg>Exportar CSV</button><button class="primary" id="import"><svg><use href="#up"/></svg>Importar datos</button></div></div>
 <section>
 <article>
-<div class="row"><h2>Diagrama psicrométrico</h2><button id="save">Descargar PNG ↓</button></div>
+<div class="row bar"><h2>Diagrama psicrométrico</h2><div class="actions graph"><button id="zoom" aria-pressed="false">Ampliar</button><button id="save"><svg><use href="#down"/></svg>PNG</button></div></div>
 <div class="plot"><canvas id="chart" width="1800" height="1080" aria-label="Temperatura seca y razón de humedad. Usa los campos para seleccionar un punto."></canvas></div>
-<div class="row"><span id="status"></span><button id="reset">Ver todas las zonas</button></div>
-<div id="legend"></div>
-</article>
+<div class="row info"><span id="status"></span><button id="clear" hidden>Volver a un punto</button></div>
+<div class="row bar"><h2>Zonas bioclimáticas</h2><button id="reset">Mostrar todas</button></div>
+<div id="legend"></div></article>
 <aside>
-<div class="row"><h2>Estado del aire</h2><b id="press"></b></div>
+<article>
+<div class="row"><h2>Estado del aire</h2><button id="restore" title="Restablecer valores">↺ Restablecer</button></div>
 <form id="form">
-<label>Temperatura seca · °C<input id="temp" type="number" required min="-5" max="50" step="any" value="30"></label>
-<label>Humedad relativa · %<input id="rh" type="number" required min="0" max="100" step="any" value="40"></label>
-<label>Altitud · m s. n. m.<input id="alt" type="number" required min="0" max="5000" step="any" value="0"></label>
+<label>Temperatura seca<span><input id="temp" type="number" required min="-5" max="50" step="any" value="30">°C</span></label>
+<label>Humedad relativa<span><input id="rh" type="number" required min="0" max="100" step="any" value="40">%</span></label>
+<label>Altitud<span><input id="alt" type="number" required min="0" max="5000" step="any" value="0">m</span></label>
 </form>
-<p id="props"></p>
-<h2 id="title">Estrategias</h2>
-<div id="results" aria-live="polite"></div>
+<div id="props"></div><div class="metric">Presión atmosférica<b id="press"></b></div>
+</article>
+<article><div class="row"><h2 id="title">Estrategias</h2><b id="count"></b></div><div id="results" aria-live="polite"></div></article>
 </aside></section>
-<article class="csv">
-<h2>Series climáticas</h2>
-<p>Dos columnas T,HR en °C y %. Una fila por observación, entre −5 y 50 °C. El procesamiento es local. Las estrategias pueden coincidir.</p>
-<div class="actions"><label class="btn">Cargar CSV<input id="file" type="file" accept=".csv" hidden></label><button id="example">Probar 6 registros</button><a href="ejemplo.csv" download>Plantilla</a><button id="export">Exportar resultados ↓</button><button id="clear">Volver a un punto</button></div>
-<p id="msg" role="status"></p></article>
-<footer>Uso exploratorio · Psicrometría basada en ASHRAE Fundamentals. Las zonas no acreditan cumplimiento de ASHRAE 55 ni predicen el consumo del edificio. <a href="informe.pdf">Consultar criterios y límites</a>.</footer>
-</main>
-<script src="modelo.js"></script><script src="app.js"></script></html>
+<dialog id="csv"><div class="row"><h2>Importar serie climática</h2><button id="close" aria-label="Cerrar">✕</button></div>
+<p>Usa un CSV con las columnas T,HR en °C y %. Incluye una observación por fila, entre −5 y 50 °C. Los datos se procesan en tu navegador.</p>
+<input id="file" type="file" accept=".csv">
+<p id="msg" role="status"></p><div class="row"><a href="ejemplo.csv" download>Descargar plantilla</a><button id="example">Probar 6 registros</button></div></dialog>
+<footer>Psicrometría basada en ASHRAE Fundamentals. Las zonas orientan el anteproyecto y no acreditan cumplimiento de ASHRAE 55. <a href="informe.pdf">Consultar límites</a>.</footer>
+</main><script src="modelo.js"></script><script src="app.js?v=2"></script></body></html>
