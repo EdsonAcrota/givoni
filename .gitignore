@@ -1,0 +1,11 @@
+fuentes/
+.local/
+*.aux
+*.log
+*.out
+*.toc
+desktop.ini
+lamina.png
+investigacion-givoni.md
+limites-givoni.md
+prueba*
